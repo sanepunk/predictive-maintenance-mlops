@@ -1,0 +1,22 @@
+{
+  "model": "random_forest",
+  "imbalance_strategy": "none",
+  "threshold": 0.027920634920634915,
+  "recall": 0.9411764705882353,
+  "precision": 0.2909090909090909,
+  "f1": 0.4444444444444444,
+  "pr_auc": 0.8957137970363276,
+  "roc_auc": 0.9798136645962733,
+  "n_test": 2000,
+  "n_failures": 68,
+  "confusion_matrix": [
+    [
+      1776,
+      156
+    ],
+    [
+      4,
+      64
+    ]
+  ]
+}

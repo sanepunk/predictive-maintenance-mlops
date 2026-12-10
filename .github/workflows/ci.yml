@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # The raw dataset is stored in the DVC remote, not git.
+      # Configure the remote with `dvc remote add` and put its credentials
+      # in repo secrets (e.g. DVC_REMOTE_URL / access keys), e.g.:
+      #   dvc remote add -d origin <your-remote-url>
+      #   git commit .dvc/config
+      - name: Pull dataset from DVC remote
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.DVC_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.DVC_AWS_SECRET_ACCESS_KEY }}
+        run: dvc pull
+
+      # Reproduce the full pipeline FIRST: tests validate the generated data
+      # and model, so they must run after ingest/preprocess/train/evaluate.
+      - name: Reproduce the DVC pipeline (ingest -> evaluate)
+        run: dvc repro
+
+      - name: Run tests (schema, leakage, quality gate, API)
+        run: pytest -v
+
+      - name: Build Docker image
+        run: docker build -t predictive-maintenance:${{ github.sha }} .

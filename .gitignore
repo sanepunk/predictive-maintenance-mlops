@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# MLflow
+mlruns/
+mlruns.db
+mlflow.db
+
+# DVC cache / outputs not tracked by git (tracked by DVC instead)
+.dvc/cache
+/data/raw/*.csv
+/data/processed/
+/models/
+/reports/figures/
+
+# Model binaries
+*.pkl
+*.joblib
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Misc
+*.log

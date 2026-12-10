@@ -1,0 +1,118 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: C:\vscode\.mlflow\Scripts\python.exe -m src.ingest
+    deps:
+    - path: data/raw/ai4i2020.csv
+      hash: md5
+      md5: f0adaa9c5e25366c6df1cc2684479871
+      size: 522048
+    - path: params.yaml
+      hash: md5
+      md5: 90534e994f6f4dfc968edaa04404557f
+      size: 960
+    - path: src/ingest.py
+      hash: md5
+      md5: f594a168a9be2814d476372f5af83d74
+      size: 2781
+    outs:
+    - path: data/processed/ingested.parquet
+      hash: md5
+      md5: d65391aba31d3228083f69a207b3ff98
+      size: 181512
+  preprocess:
+    cmd: C:\vscode\.mlflow\Scripts\python.exe -m src.preprocess
+    deps:
+    - path: data/processed/ingested.parquet
+      hash: md5
+      md5: d65391aba31d3228083f69a207b3ff98
+      size: 181512
+    - path: params.yaml
+      hash: md5
+      md5: 90534e994f6f4dfc968edaa04404557f
+      size: 960
+    - path: src/features.py
+      hash: md5
+      md5: 11c96bee6e538ee6f218ec4fdc326f67
+      size: 2457
+    - path: src/preprocess.py
+      hash: md5
+      md5: 32003d31d46e40fe23becd0acaf29438
+      size: 1480
+    outs:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 95e0eb61ba18b9303a515f6f4eeef83d
+      size: 49653
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 34118ce686073867ab5b92df3ff052d4
+      size: 160537
+  train:
+    cmd: C:\vscode\.mlflow\Scripts\python.exe -m src.train
+    deps:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 34118ce686073867ab5b92df3ff052d4
+      size: 160537
+    - path: params.yaml
+      hash: md5
+      md5: 90534e994f6f4dfc968edaa04404557f
+      size: 960
+    - path: src/features.py
+      hash: md5
+      md5: 11c96bee6e538ee6f218ec4fdc326f67
+      size: 2457
+    - path: src/train.py
+      hash: md5
+      md5: 4507cd8867d07d5e14a2ea671f209818
+      size: 9219
+    outs:
+    - path: models/best_model.pkl
+      hash: md5
+      md5: f2b60c240750c81f520fc92b189041aa
+      size: 4251779
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 1341e998fa5173945fdc0ba8bded30e6
+      size: 3984
+  evaluate:
+    cmd: C:\vscode\.mlflow\Scripts\python.exe -m src.evaluate
+    deps:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 95e0eb61ba18b9303a515f6f4eeef83d
+      size: 49653
+    - path: models/best_model.pkl
+      hash: md5
+      md5: f2b60c240750c81f520fc92b189041aa
+      size: 4251779
+    - path: params.yaml
+      hash: md5
+      md5: 90534e994f6f4dfc968edaa04404557f
+      size: 960
+    - path: src/evaluate.py
+      hash: md5
+      md5: 51ae4696660936d3a0777301acdee0d2
+      size: 6076
+    outs:
+    - path: reports/confusion_matrix.png
+      hash: md5
+      md5: 58f3b13da5e54b3eb65ab9300665266c
+      size: 32884
+    - path: reports/metrics.json
+      hash: md5
+      md5: d5c02f8f43cb4848774b9e8e4129c077
+      size: 412
+    - path: reports/permutation_importance.png
+      hash: md5
+      md5: 32838fc3a0af6c52f5af78df1ce0a294
+      size: 42560
+    - path: reports/pr_curve.png
+      hash: md5
+      md5: 7d9175ee7c9b2879b4310c78c6850b2e
+      size: 28914
+    - path: reports/shap_summary.png
+      hash: md5
+      md5: 14d0d6ed86f687c929d598f4eab970b8
+      size: 46821
